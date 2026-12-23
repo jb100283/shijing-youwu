@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071114">
+  <meta name="description" content="诗经有物 · 月下展柜：关灯之后，诗才开始发光。十位《诗经》角色，十件可以带回家的生活藏品。">
+  <title>诗经有物｜月下展柜</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/NotoSerifSC-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1.8c.7 6.7 3.5 9.5 10.2 10.2-6.7.7-9.5 3.5-10.2 10.2C11.3 15.5 8.5 12.7 1.8 12 8.5 11.3 11.3 8.5 12 1.8Z" fill="currentColor"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 8.5h16M8.5 13h7M8.5 16.5h4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11.5" height="12.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 5.5V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="诗经有物 · 回到序厅">
+        <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M25.5 5.5A13.2 13.2 0 1 0 31 23.6 10.8 10.8 0 0 1 25.5 5.5Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="27" cy="8.1" r="1.5" fill="currentColor"/></svg>
+        <span class="brand__word">诗经有物</span>
+        <span class="brand__sub">月下展柜 <i>/</i> NIGHT GALLERY</span>
+      </a>
+      <nav class="desk-nav" aria-label="主导航">
+        <a href="#top">序厅</a>
+        <a href="#about">策展手记</a>
+        <a href="#gallery">十件藏品</a>
+      </nav>
+      <button class="case-btn" type="button" data-open-case aria-haspopup="dialog" aria-label="打开我的展柜，当前 0 件">
+        <svg aria-hidden="true"><use href="#i-archive"></use></svg>
+        <span class="case-btn__text">我的展柜</span>
+        <span class="case-count" data-case-count>0</span>
+      </button>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__stars" aria-hidden="true"></div>
+      <div class="hero__wash" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="hero__eyebrow"><span aria-hidden="true"></span>叁零伍 STUDIO · 诗经有物 · VOL.01</p>
+          <h1 id="hero-title">把月色，<br><em>收进日常。</em></h1>
+          <p class="hero__lead">十位《诗经》里的角色，十件从月色、草木与心事里长出来的生活藏品。今夜，请慢慢看。</p>
+          <div class="hero__actions">
+            <a class="btn-gold" href="#about">进入夜展 <svg aria-hidden="true"><use href="#i-down"></use></svg></a>
+            <button class="btn-text" type="button" data-random-exhibit>让月亮替我选一件 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          </div>
+          <ul class="hero__meta" aria-label="关于本展">
+            <li><strong>10</strong><span>位诗经角色</span></li>
+            <li><strong>10</strong><span>件生活藏品</span></li>
+            <li><strong>01</strong><span>场不眠夜展</span></li>
+          </ul>
+        </div>
+        <div class="hero__art">
+          <div class="hero__halo" aria-hidden="true"></div>
+          <div class="hero__orbit" aria-hidden="true"></div>
+          <img class="hero__group" src="assets/img/group.webp" width="1400" height="1199" alt="《诗经》十位角色身着各色汉服，围绕在一轮暖光周围" fetchpriority="high">
+          <svg class="hero__spark hero__spark--one" aria-hidden="true"><use href="#i-spark"></use></svg>
+          <svg class="hero__spark hero__spark--two" aria-hidden="true"><use href="#i-spark"></use></svg>
+          <div class="hero__art-caption"><span>今夜展出</span><small>SONG OF SONGS · 305</small></div>
+          <div class="hero__vertical" aria-hidden="true">蒹葭苍苍 · 白露为霜 · 所谓伊人 · 在水一方</div>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span>SCROLL TO WANDER</span><i></i></div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <p class="about__watermark" aria-hidden="true">月</p>
+      <div class="container about__inner">
+        <div class="about__copy" data-reveal>
+          <p class="kicker">CURATOR'S NOTE <i>/</i> 策展手记</p>
+          <h2 id="about-title">《诗经》不只写在纸上，<br>它也写在灯、香、衣、器里。</h2>
+        </div>
+        <div class="about__body" data-reveal>
+          <p>这场夜展从十位角色出发，把他们放回今天的生活：下班后的肩颈、异地的深夜、归途的围巾、餐桌上的一杯热水。</p>
+          <p>关灯之后，器物才开始发光；而诗，让这些日常有了名字。</p>
+          <a class="btn-gold" href="#gallery">从 N°01 开始 <svg aria-hidden="true"><use href="#i-down"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-label="月下展柜 · 十件藏品">
+      <header class="gallery__head container" data-reveal>
+        <p class="kicker">THE NIGHT GALLERY <i>/</i> 十件藏品</p>
+        <div class="gallery__title-row">
+          <h2>今夜，慢慢看。</h2>
+          <p>十章夜游，十件会发光的日常。<br>向下滚动，或点右侧编号，直接走入某一章。</p>
+        </div>
+      </header>
+      <div id="exhibitList"></div>
+      <noscript><p class="noscript-note container">十件藏品需要启用 JavaScript 才能观看；你也可以打开页脚的完整企划 PDF。</p></noscript>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="container closing__inner" data-reveal>
+        <svg class="closing__star" aria-hidden="true"><use href="#i-spark"></use></svg>
+        <p class="kicker">BEFORE YOU GO <i>/</i> 闭馆之前</p>
+        <h2 id="closing-title">把一寸月光，<br><em>带回日常。</em></h2>
+        <p class="closing__lead">挑一件带回去，或者把这一页留在夜里。</p>
+        <div class="closing__actions">
+          <button class="btn-gold" type="button" data-open-case>打开我的展柜</button>
+          <button class="btn-text" type="button" data-random-exhibit>让月亮再选一件 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          <a class="btn-text" href="assets/docs/诗经有物_十款文创产品提案.pdf" target="_blank" rel="noopener">读完整策展提案 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+        <p class="closing__fine">本展为产品企划概念展 · 不提供实际售卖 · 规格与价格以打样为准</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="credits">
+    <div class="container">
+      <div class="footer__top">
+        <a class="footer__brand" href="#top" aria-label="诗经有物 · 回到序厅">诗经有物</a>
+        <nav class="footer__nav" aria-label="页脚导航">
+          <a href="#about">策展手记</a>
+          <a href="#gallery">十件藏品</a>
+          <button type="button" data-open-case>我的展柜</button>
+          <a href="assets/docs/诗经有物_十款文创产品提案.pdf" target="_blank" rel="noopener">完整企划 PDF</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 叁零伍 STUDIO · 诗经 305</span>
+        <span>月下展柜 · 产品企划概念展 · 非实际售卖</span>
+        <span>角色原图：委托方 / 抠图：佐糖 API</span>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="rail" id="rail" aria-label="展品编号导航">
+    <div class="rail__label" aria-hidden="true">NIGHT<br>GALLERY</div>
+    <div class="rail__list" id="railList"></div>
+    <div class="rail__count"><span data-rail-current>01</span><i>/ 10</i></div>
+  </aside>
+
+  <dialog class="drawer drawer--bottom" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="drawer__panel detail-panel" id="detailContent"></div>
+  </dialog>
+
+  <dialog class="drawer drawer--right" id="caseDialog" aria-labelledby="caseTitle">
+    <div class="drawer__panel case-panel" id="caseContent"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
