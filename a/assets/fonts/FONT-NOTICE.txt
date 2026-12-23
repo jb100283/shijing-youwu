@@ -1,0 +1,9 @@
+﻿Font notice / 字体说明
+
+NotoSansSC-subset.woff2 and NotoSerifSC-subset.woff2 are subsets of Noto Sans SC and Noto Serif SC.
+Copyright Google LLC / The Noto Project Authors. Licensed under the SIL Open Font License, Version 1.1. Licence text: Noto-OFL.txt.
+
+jetbrains-mono-latin-500.woff2 and jetbrains-mono-latin-700.woff2 are subsets of JetBrains Mono.
+Copyright The JetBrains Mono Project Authors. Licensed under the SIL Open Font License, Version 1.1. Licence text: JetBrainsMono-OFL.txt.
+
+Subsets generated for this prototype with fontTools (pyftsubset), limited to the characters used on the pages.
