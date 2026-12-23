@@ -49,7 +49,7 @@
     return [
       '<li>',
         '<button class="index-tile" type="button" data-goto-page="' + i + '" aria-label="翻到第 ' + (i + 1) + ' 页：' + title + (sub ? '，' + sub : '') + '">',
-          '<span class="index-tile__img"><img src="' + escapeHtml(p.dataset.thumb || '') + '" width="384" height="288" alt="" loading="lazy"></span>',
+          '<span class="index-tile__img"><img src="' + escapeHtml(p.dataset.thumb || '') + '" width="384" height="288" alt=""></span>',
           '<span class="index-tile__meta">',
             '<span class="index-tile__no">' + pad(i + 1) + '</span>',
             '<span class="index-tile__title">' + title + '</span>',
