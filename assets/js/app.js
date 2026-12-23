@@ -1,6 +1,6 @@
 /* 诗经有物 · 月下展柜
    B direction: a scroll-driven night gallery, a quiet collection drawer,
-   and a few deliberate details instead of a busy shop. */
+   and a moonlit fortune-slip draw with C's luck. */
 (function () {
   'use strict';
 
@@ -207,27 +207,16 @@
     el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   }
 
-  function randomExhibit() {
-    var pool = list.filter(function (p) { return p.id !== currentExhibit; });
-    if (!pool.length) pool = list;
-    var value = 0;
-    if (window.crypto && window.crypto.getRandomValues) {
-      var arr = new Uint32Array(1);
-      window.crypto.getRandomValues(arr);
-      value = arr[0] % pool.length;
-    } else {
-      value = Math.floor(Math.random() * pool.length);
-    }
-    var picked = pool[value];
-    showToast('月光落在 N°' + picked.id + ' · ' + picked.title);
-    window.setTimeout(function () { scrollToExhibit(picked.id); }, 40);
-  }
-
-  /* ───────── 原生 dialog：展品抽屉 / 我的展柜 ───────── */
+  /* ───────── 原生 dialog：展品抽屉 / 我的展柜 / 月下签 ───────── */
   var detailDialog = $('#detailDialog');
   var detailContent = $('#detailContent');
   var caseDialog = $('#caseDialog');
   var caseContent = $('#caseContent');
+  var slipDialog = $('#slipDialog');
+  var slipContent = $('#slipContent');
+  var slipTimer = null;
+  var slipCycle = null;
+  var currentSlipId = null;
   var pageReturnFocus = null;
   var switchingDialogs = false;
 
@@ -249,6 +238,7 @@
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener('close', function () {
+      if (dialog === slipDialog) clearSlipTimers();
       if (switchingDialogs) { syncLock(); return; }
       if (!anyDialogOpen() && pageReturnFocus && pageReturnFocus.isConnected) {
         var target = pageReturnFocus;
@@ -294,6 +284,101 @@
     showDialog(detailDialog);
   }
 
+  /* ───────── 月下签：随机抽签 ───────── */
+  function clearSlipTimers() {
+    if (slipTimer) { window.clearTimeout(slipTimer); slipTimer = null; }
+    if (slipCycle) { window.clearInterval(slipCycle); slipCycle = null; }
+  }
+
+  function pickFromList(excludeId) {
+    var pool = list.filter(function (p) { return p.id !== excludeId; });
+    if (!pool.length) pool = list;
+    var value = 0;
+    if (window.crypto && window.crypto.getRandomValues) {
+      var arr = new Uint32Array(1);
+      window.crypto.getRandomValues(arr);
+      value = arr[0] % pool.length;
+    } else {
+      value = Math.floor(Math.random() * pool.length);
+    }
+    return pool[value];
+  }
+
+  function renderSlipLoading() {
+    slipContent.innerHTML = [
+      '<div class="slip-loading">',
+        '<span class="slip-loading__mark" aria-hidden="true">签</span>',
+        '<p class="slip-loading__kicker">DRAWING THE NIGHT SLIP</p>',
+        '<h2 class="slip-loading__title">今夜，<br>哪一句诗替你说话？</h2>',
+        '<p class="slip-loading__shuffle" id="slipShuffle">月光翻签中</p>',
+        '<p class="slip-loading__hint">月 光 正 在 翻 签</p>',
+        '<div class="slip-dots" aria-hidden="true"><i></i><i></i><i></i></div>',
+      '</div>'
+    ].join('');
+  }
+
+  function renderSlip(p) {
+    var on = cases.has(p.id);
+    var fortune = String(p.fortune || '宜：慢慢看，慢慢选').replace(/^宜[：:]\s*/, '');
+    slipContent.innerHTML = [
+      '<div class="slip-layout" style="--glow:' + hexToRgba(p.accent, .36) + ';">',
+        '<div class="slip-visual">',
+          '<img src="' + poster(p) + '" alt="' + escapeHtml(p.alt) + '" width="1440" height="1080">',
+          '<span class="slip-badge">月下签 · DRAWN TONIGHT</span>',
+          '<span class="slip-visual__num" aria-hidden="true">' + p.id + '</span>',
+        '</div>',
+        '<div class="slip-copy">',
+          '<p class="slip-kicker">THE MOON DREW THIS FOR YOU</p>',
+          '<p class="slip-role">N°' + p.id + ' · ' + escapeHtml(p.role) + ' / ' + escapeHtml(p.source) + '</p>',
+          '<h2 id="slipTitle" tabindex="-1">' + escapeHtml(p.title) + '</h2>',
+          '<p class="slip-kind">' + escapeHtml(p.kind) + '</p>',
+          '<blockquote class="slip-quote">「' + escapeHtml(p.quote) + '」</blockquote>',
+          '<p class="slip-hook">' + escapeHtml(p.hook) + '</p>',
+          '<p class="slip-fortune"><span>今夜宜</span>' + escapeHtml(fortune) + '</p>',
+          '<div class="slip-price"><span>参考价</span><strong>¥' + p.price + '</strong></div>',
+          '<div class="slip-actions">',
+            '<button class="btn-gold" type="button" data-slip-again>再抽一支 ' + icon('spark') + '</button>',
+            '<button class="btn-text" type="button" data-open-detail="' + p.id + '">走近看看 ' + icon('arrow') + '</button>',
+            '<button class="collect-btn" type="button" data-toggle-case="' + p.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + icon(on ? 'check' : 'plus') + '<span class="js-case-label">' + (on ? '已入柜' : '收藏') + '</span></button>',
+          '</div>',
+          '<p class="slip-fine">月下签只是一句今晚的诗，不预知明天。</p>',
+        '</div>',
+      '</div>'
+    ].join('');
+    updateCaseUI();
+  }
+
+  function showSlip(p) {
+    clearSlipTimers();
+    currentSlipId = p.id;
+    renderSlip(p);
+    var title = $('#slipTitle');
+    if (title) title.focus({ preventScroll: true });
+  }
+
+  function openSlip() {
+    if (!slipDialog || !slipContent) return;
+    clearSlipTimers();
+    var picked = pickFromList(currentSlipId);
+    if (!slipDialog.open) {
+      slipContent.innerHTML = '';
+      showDialog(slipDialog);
+    }
+    if (reduceMotion) { showSlip(picked); return; }
+    renderSlipLoading();
+    var labels = list.map(function (p) { return p.title + ' · ' + p.role; });
+    var index = Math.floor(Math.random() * labels.length);
+    var shuffleEl = $('#slipShuffle');
+    if (shuffleEl) shuffleEl.textContent = labels[index];
+    slipCycle = window.setInterval(function () {
+      var el = $('#slipShuffle');
+      if (!el) return;
+      index = (index + 1 + Math.floor(Math.random() * 3)) % labels.length;
+      el.textContent = labels[index];
+    }, 95);
+    slipTimer = window.setTimeout(function () { showSlip(picked); }, 760);
+  }
+
   function renderCase() {
     if (!caseContent) return;
     var picked = caseList();
@@ -303,7 +388,7 @@
         '<div class="case-empty">',
           '<span class="case-empty__num" aria-hidden="true">0</span>',
           '<p>展柜还是空的。<br>先靠近一件展品，按「收藏」留住它。</p>',
-          '<button class="btn-gold" type="button" data-random-exhibit>让月光替我选一件 ' + icon('arrow') + '</button>',
+          '<button class="btn-gold" type="button" data-open-slip>抽一支今日诗签 ' + icon('spark') + '</button>',
         '</div>',
         '<p class="case-note">你的展柜只保存在本机浏览器里；本展为概念提案，不提供付款。</p>'
       ].join('');
@@ -322,7 +407,7 @@
         '<div class="case-total">共 ' + picked.length + ' 件 · 概念合计 <strong>¥' + caseTotal() + '</strong></div>',
         '<div class="case-actions">',
           '<button class="btn-gold" type="button" data-copy-case>复制清单 ' + icon('copy') + '</button>',
-          '<button class="btn-text" type="button" data-random-exhibit>让月光再选一件 ' + icon('arrow') + '</button>',
+          '<button class="btn-text" type="button" data-open-slip>再抽一支今日诗签 ' + icon('spark') + '</button>',
           '<button class="btn-text" type="button" data-close-dialog>回到夜展</button>',
         '</div>',
         '<p class="case-note">参考价为建议零售价，仅作概念展示；展柜只保存在本机浏览器里。</p>'
@@ -333,7 +418,7 @@
       '<div class="case-inner">',
         '<p class="case__kicker">YOUR NIGHT CASE / 本机收藏</p>',
         '<h2 id="caseTitle">我的展柜</h2>',
-        '<p class="case__sub">' + (picked.length ? '这些是今夜想带回日常的藏品。' : '还没有收藏也没关系，月光会替你选。') + '</p>',
+        '<p class="case__sub">' + (picked.length ? '这些是今夜想带回日常的藏品。' : '还没有收藏也没关系，先抽一支今日诗签。') + '</p>',
         body,
       '</div>'
     ].join('');
@@ -378,6 +463,12 @@
     var closeBtn = target.closest('[data-close-dialog]');
     if (closeBtn) { var dlg = closeBtn.closest('dialog'); if (dlg) dlg.close(); return; }
 
+    var openSlipBtn = target.closest('[data-open-slip]');
+    if (openSlipBtn) { openSlip(); return; }
+
+    var slipAgainBtn = target.closest('[data-slip-again]');
+    if (slipAgainBtn) { openSlip(); return; }
+
     var openCaseBtn = target.closest('[data-open-case]');
     if (openCaseBtn) { openCase(); return; }
 
@@ -396,12 +487,6 @@
     var gotoBtn = target.closest('[data-goto]');
     if (gotoBtn) { scrollToExhibit(gotoBtn.getAttribute('data-goto')); return; }
 
-    var randomBtn = target.closest('[data-random-exhibit]');
-    if (randomBtn) {
-      if (anyDialogOpen()) $$('dialog[open]').forEach(function (d) { d.close(); });
-      randomExhibit();
-      return;
-    }
   });
 
   /* ───────── reveal on scroll ───────── */

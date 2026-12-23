@@ -407,3 +407,111 @@ section[id], article[id], footer[id] { scroll-margin-top: 77px; }
   .detail-panel, .case-panel { animation: none !important; }
   html.js [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+/* ═══════════ 月下签 · C 的随机抽签，长在 B 的暗场里 ═══════════ */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.header__tools { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.draw-slip-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 12px 0 8px; border: 1px solid var(--gold-soft); border-radius: 999px; background: rgba(7, 17, 20, .3); color: var(--cream); font-size: 11px; font-weight: 550; letter-spacing: .06em; line-height: 1; white-space: nowrap; transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+.draw-slip-btn__seal { display: grid; place-items: center; width: 25px; height: 25px; flex: 0 0 auto; border: 1px solid var(--gold); background: rgba(213, 174, 111, .08); color: var(--gold-bright); font-family: var(--font-serif); font-size: 17px; font-weight: 600; line-height: 1; transform: rotate(-4deg); transition: color .18s ease, border-color .18s ease, background-color .18s ease; }
+.draw-slip-btn:hover { border-color: var(--gold); background: var(--gold); color: var(--night); }
+.draw-slip-btn:hover .draw-slip-btn__seal { border-color: rgba(7, 17, 20, .42); background: transparent; color: var(--night); }
+.btn-gold--solid { background: var(--gold); border-color: var(--gold); color: var(--night); }
+.btn-gold--solid:hover { background: var(--gold-bright); border-color: var(--gold-bright); color: var(--night); }
+
+.slip-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: clamp(12px, 2.5vw, 28px); border: 0; background: transparent; color: var(--cream); overflow: auto; }
+.slip-dialog[open] { display: flex; align-items: center; justify-content: center; }
+.slip-dialog::backdrop { background: rgba(2, 8, 10, .82); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
+.slip-panel { position: relative; flex: 0 0 auto; width: min(100%, 1010px); max-height: 94dvh; overflow: auto; overscroll-behavior: contain; background: radial-gradient(ellipse at 16% 12%, rgba(213, 174, 111, .055), transparent 44%), #0C191D; border: 1px solid rgba(213, 174, 111, .45); border-radius: 24px; box-shadow: 0 30px 100px rgba(0, 0, 0, .66), 0 0 90px rgba(213, 174, 111, .09); animation: slip-in .32s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes slip-in { from { opacity: 0; transform: translateY(20px) scale(.975); } to { opacity: 1; transform: none; } }
+.slip-close { position: absolute; z-index: 30; top: 14px; right: 16px; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--gold-soft); border-radius: 50%; background: rgba(7, 17, 20, .72); color: var(--cream); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+.slip-close:hover { background: var(--gold); border-color: var(--gold); color: var(--night); }
+.slip-close svg { width: 16px; height: 16px; }
+.slip-layout { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr); align-items: stretch; min-height: 100%; }
+.slip-visual { position: relative; display: flex; align-items: center; justify-content: center; min-height: 100%; padding: 40px 32px; overflow: hidden; border-right: 1px solid var(--line); background: radial-gradient(circle at 50% 47%, var(--glow, #1D3540) 0%, #0D1C21 58%, #091518 100%); }
+.slip-visual::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(240, 231, 210, .38) .8px, transparent 1px); background-size: 13px 13px; opacity: .26; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000, transparent 70%); mask-image: radial-gradient(ellipse at 50% 45%, #000, transparent 70%); }
+.slip-visual::after { content: ""; position: absolute; z-index: 1; inset: 21px; border: 1px solid rgba(213, 174, 111, .17); pointer-events: none; }
+.slip-visual img { position: relative; z-index: 2; width: 100%; max-width: 430px; border: 1px solid rgba(213, 174, 111, .32); box-shadow: 0 26px 60px rgba(0, 0, 0, .56); transform: rotate(-1.2deg); }
+.slip-badge { position: absolute; z-index: 4; top: 19px; left: 19px; display: inline-flex; align-items: center; min-height: 28px; padding: 0 9px; border: 1px solid var(--gold-soft); border-radius: 999px; background: rgba(7, 17, 20, .74); color: var(--gold-bright); font-family: var(--font-mono); font-size: 7.5px; font-weight: 500; line-height: 1.4; letter-spacing: .06em; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.slip-visual__num { position: absolute; z-index: 1; right: 15px; bottom: 3px; font-family: var(--font-serif); font-size: 124px; font-weight: 500; line-height: 1; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px rgba(213, 174, 111, .19); pointer-events: none; }
+.slip-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 49px 44px 27px 37px; }
+.slip-kicker { margin-bottom: 12px; font-family: var(--font-mono); font-size: 8px; font-weight: 500; line-height: 1.7; letter-spacing: .13em; color: var(--gold); }
+.slip-role { margin-bottom: 11px; font-family: var(--font-mono); font-size: 8px; font-weight: 500; line-height: 1.7; letter-spacing: .04em; color: var(--muted); }
+.slip-copy h2 { margin-bottom: 5px; font-family: var(--font-serif); font-size: clamp(46px, 5vw, 72px); font-weight: 600; line-height: 1.06; letter-spacing: -.01em; color: var(--cream); }
+.slip-kind { margin-bottom: 17px; color: var(--gold); font-size: 12px; font-weight: 400; line-height: 1.6; letter-spacing: .055em; }
+.slip-quote { margin-bottom: 10px; padding-left: 13px; border-left: 1px solid var(--gold); font-family: var(--font-serif); font-size: 17px; font-weight: 500; line-height: 1.8; letter-spacing: .02em; color: var(--cream); }
+.slip-hook { margin-bottom: 16px; color: var(--cream-dim); font-size: 13px; line-height: 1.9; letter-spacing: .01em; }
+.slip-fortune { display: inline-flex; align-items: baseline; gap: 9px; margin-bottom: 17px; padding: 8px 13px 8px 11px; border: 1px solid var(--gold-soft); border-radius: 2px; background: rgba(213, 174, 111, .08); color: var(--gold-bright); font-family: var(--font-serif); font-size: 15px; font-weight: 500; line-height: 1.5; letter-spacing: .03em; }
+.slip-fortune span { font-family: var(--font-mono); font-size: 8px; font-weight: 500; letter-spacing: .09em; color: var(--gold); }
+.slip-price { display: flex; align-items: baseline; gap: 7px; margin-bottom: 16px; font-family: var(--font-mono); font-size: 8px; font-weight: 500; letter-spacing: .05em; color: var(--muted); }
+.slip-price strong { font-family: var(--font-serif); font-size: 34px; font-weight: 500; line-height: 1; letter-spacing: -.04em; color: var(--gold-bright); }
+.slip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px 16px; margin-top: auto; }
+.slip-actions .btn-gold { min-height: 42px; padding: 0 15px; font-size: 10px; gap: 8px; }
+.slip-actions .btn-gold svg { width: 15px; height: 15px; }
+.slip-actions .btn-text { min-height: 37px; font-size: 10.5px; gap: 6px; }
+.slip-actions .btn-text svg { width: 14px; height: 14px; }
+.slip-actions .collect-btn { min-height: 38px; padding: 5px 0; font-size: 10px; gap: 6px; }
+.slip-actions .collect-btn svg { width: 15px; height: 15px; }
+.slip-fine { margin-top: 13px; font-family: var(--font-sans); font-size: 8px; font-weight: 400; line-height: 1.8; letter-spacing: .02em; color: var(--muted); }
+
+.slip-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: min(560px, 78dvh); padding: 64px 26px 55px; text-align: center; }
+.slip-loading__mark { display: grid; place-items: center; width: 86px; height: 118px; margin-bottom: 27px; border: 1px solid var(--gold); background: linear-gradient(160deg, rgba(213, 174, 111, .14), rgba(213, 174, 111, .025)); box-shadow: 0 0 64px rgba(213, 174, 111, .15), inset 0 0 0 5px rgba(7, 17, 20, .6); color: var(--gold-bright); font-family: var(--font-serif); font-size: 60px; font-weight: 600; line-height: 1; transform: rotate(-4deg); }
+.slip-loading__kicker { margin-bottom: 18px; font-family: var(--font-mono); font-size: 8px; font-weight: 500; line-height: 1.7; letter-spacing: .18em; color: var(--gold); }
+.slip-loading__title { font-family: var(--font-serif); font-size: clamp(30px, 4vw, 46px); font-weight: 500; line-height: 1.45; letter-spacing: .02em; color: var(--cream); }
+.slip-loading__shuffle { min-height: 36px; margin-top: 18px; font-family: var(--font-serif); font-size: clamp(20px, 2.2vw, 26px); font-weight: 500; line-height: 1.4; letter-spacing: .03em; color: var(--gold-bright); }
+.slip-loading__hint { margin-top: 14px; font-family: var(--font-sans); font-size: 9px; font-weight: 400; line-height: 1.6; letter-spacing: .2em; color: var(--muted); }
+.slip-dots { display: flex; gap: 6px; margin-top: 17px; }
+.slip-dots i { display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); animation: slip-pulse 1s ease-in-out infinite; }
+.slip-dots i:nth-child(2) { animation-delay: .15s; }
+.slip-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes slip-pulse { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+
+@media (max-width: 900px) {
+  .draw-slip-btn { padding-right: 10px; font-size: 10px; }
+  .slip-layout { grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); }
+  .slip-visual { padding: 34px 22px; }
+  .slip-copy { padding: 47px 27px 25px 26px; }
+  .slip-copy h2 { font-size: clamp(43px, 5.4vw, 62px); }
+}
+@media (max-width: 760px) {
+  .header__tools { gap: 6px; }
+  .draw-slip-btn { min-height: 37px; padding: 0 6px; gap: 6px; font-size: 10px; }
+  .draw-slip-btn__seal { width: 23px; height: 23px; font-size: 16px; }
+  .draw-slip-btn__text { display: none; }
+  .slip-dialog { padding: 10px; }
+  .slip-panel { width: 100%; max-height: 94dvh; border-radius: 20px; }
+  .slip-close { top: 10px; right: 11px; width: 36px; height: 36px; }
+  .slip-close svg { width: 15px; height: 15px; }
+  .slip-layout { grid-template-columns: 1fr; }
+  .slip-visual { min-height: 0; padding: 27px 22px 23px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .slip-visual::after { inset: 12px; }
+  .slip-visual img { max-width: 315px; transform: rotate(-1deg); }
+  .slip-badge { top: 13px; left: 14px; min-height: 25px; padding: 0 8px; font-size: 7px; }
+  .slip-visual__num { right: 11px; bottom: 4px; font-size: 96px; }
+  .slip-copy { padding: 26px 21px 24px; }
+  .slip-kicker { margin-bottom: 10px; font-size: 7px; }
+  .slip-role { margin-bottom: 8px; font-size: 8px; }
+  .slip-copy h2 { margin-bottom: 5px; font-size: clamp(46px, 12.5vw, 64px); }
+  .slip-kind { margin-bottom: 14px; font-size: 11px; }
+  .slip-quote { margin-bottom: 9px; padding-left: 11px; font-size: 16px; line-height: 1.78; }
+  .slip-hook { margin-bottom: 14px; font-size: 12.5px; line-height: 1.85; }
+  .slip-fortune { margin-bottom: 14px; padding: 7px 11px; font-size: 14px; gap: 8px; }
+  .slip-price { margin-bottom: 15px; }
+  .slip-price strong { font-size: 31px; }
+  .slip-actions { gap: 11px 15px; }
+  .slip-actions .btn-gold { flex: 1 1 auto; min-height: 43px; padding: 0 14px; font-size: 10px; }
+  .slip-actions .btn-text { min-height: 32px; font-size: 10px; }
+  .slip-actions .collect-btn { min-height: 35px; font-size: 10px; }
+  .slip-fine { margin-top: 10px; font-size: 7px; }
+  .slip-loading { min-height: min(480px, 75dvh); padding: 50px 18px 45px; }
+  .slip-loading__mark { width: 72px; height: 99px; margin-bottom: 22px; font-size: 48px; }
+  .slip-loading__title { font-size: clamp(28px, 8.2vw, 38px); }
+}
+@media (max-width: 360px) {
+  .header__tools { gap: 5px; }
+  .draw-slip-btn { padding: 0 5px; }
+  .slip-dialog { padding: 7px; }
+  .slip-copy h2 { font-size: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slip-panel { animation: none !important; }
+  .slip-dots i { animation: none !important; opacity: .7; transform: none; }
+}

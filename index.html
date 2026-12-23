@@ -39,11 +39,17 @@
         <a href="#about">策展手记</a>
         <a href="#gallery">十件藏品</a>
       </nav>
-      <button class="case-btn" type="button" data-open-case aria-haspopup="dialog" aria-label="打开我的展柜，当前 0 件">
-        <svg aria-hidden="true"><use href="#i-archive"></use></svg>
-        <span class="case-btn__text">我的展柜</span>
-        <span class="case-count" data-case-count>0</span>
-      </button>
+      <div class="header__tools">
+        <button class="draw-slip-btn" type="button" data-open-slip aria-haspopup="dialog" aria-label="抽一支今日诗签">
+          <span class="draw-slip-btn__seal" aria-hidden="true">签</span>
+          <span class="draw-slip-btn__text">抽一支诗签</span>
+        </button>
+        <button class="case-btn" type="button" data-open-case aria-haspopup="dialog" aria-label="打开我的展柜，当前 0 件">
+          <svg aria-hidden="true"><use href="#i-archive"></use></svg>
+          <span class="case-btn__text">我的展柜</span>
+          <span class="case-count" data-case-count>0</span>
+        </button>
+      </div>
     </div>
     <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
   </header>
@@ -58,8 +64,8 @@
           <h1 id="hero-title">把月色，<br><em>收进日常。</em></h1>
           <p class="hero__lead">十位《诗经》里的角色，十件从月色、草木与心事里长出来的生活藏品。今夜，请慢慢看。</p>
           <div class="hero__actions">
+            <button class="btn-gold btn-gold--solid" type="button" data-open-slip aria-haspopup="dialog">抽一支今日诗签 <svg aria-hidden="true"><use href="#i-spark"></use></svg></button>
             <a class="btn-gold" href="#about">进入夜展 <svg aria-hidden="true"><use href="#i-down"></use></svg></a>
-            <button class="btn-text" type="button" data-random-exhibit>让月亮替我选一件 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
           </div>
           <ul class="hero__meta" aria-label="关于本展">
             <li><strong>10</strong><span>位诗经角色</span></li>
@@ -114,8 +120,8 @@
         <h2 id="closing-title">把一寸月光，<br><em>带回日常。</em></h2>
         <p class="closing__lead">挑一件带回去，或者把这一页留在夜里。</p>
         <div class="closing__actions">
-          <button class="btn-gold" type="button" data-open-case>打开我的展柜</button>
-          <button class="btn-text" type="button" data-random-exhibit>让月亮再选一件 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          <button class="btn-gold" type="button" data-open-slip aria-haspopup="dialog">抽一支今日诗签 <svg aria-hidden="true"><use href="#i-spark"></use></svg></button>
+          <button class="btn-text" type="button" data-open-case>打开我的展柜</button>
           <a class="btn-text" href="assets/docs/诗经有物_十款文创产品提案.pdf" target="_blank" rel="noopener">读完整策展提案 <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
         </div>
         <p class="closing__fine">本展为产品企划概念展 · 不提供实际售卖 · 规格与价格以打样为准</p>
@@ -130,6 +136,7 @@
         <nav class="footer__nav" aria-label="页脚导航">
           <a href="#about">策展手记</a>
           <a href="#gallery">十件藏品</a>
+          <button type="button" data-open-slip>抽一支诗签</button>
           <button type="button" data-open-case>我的展柜</button>
           <a href="assets/docs/诗经有物_十款文创产品提案.pdf" target="_blank" rel="noopener">完整企划 PDF</a>
         </nav>
@@ -154,6 +161,14 @@
 
   <dialog class="drawer drawer--right" id="caseDialog" aria-labelledby="caseTitle">
     <div class="drawer__panel case-panel" id="caseContent"></div>
+  </dialog>
+
+  <dialog class="slip-dialog" id="slipDialog" aria-labelledby="slipDialogLabel">
+    <div class="slip-panel">
+      <h2 class="sr-only" id="slipDialogLabel">抽一支今日诗签</h2>
+      <button class="slip-close" type="button" data-close-dialog aria-label="关闭今日诗签"><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
+      <div id="slipContent"></div>
+    </div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
